@@ -82,6 +82,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         InitializeComponent();
         DataContext = this;
+        SettingsWindow.LoadSettings(this);
     }
 
     private void Recalculate()
@@ -178,8 +179,17 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         Show100m = !Show100m;
     }
 
-    private void MenuSettings_Click(object? sender, RoutedEventArgs e)
+    private async void MenuSettings_Click(object? sender, RoutedEventArgs e)
     {
-       
+        var settings = new SettingsWindow();
+
+        await settings.ShowDialog(this);
+
+
+        if (settings.IsApplied)
+        {
+            this.Width = settings.WidthValue;
+            this.Background = settings.BackgroundBrush;
+        }
     }
 }

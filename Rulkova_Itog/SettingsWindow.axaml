@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Rulkova_Itog.SettingsWindow"
+        Title="Параметры окна"
+        Width="350" Height="400"
+        CanResize="False">
+
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Цвет фона:" FontWeight="Bold" />
+        <RadioButton GroupName="Color" Name="RbLightGreen" Content="Светло-зеленый" IsChecked="True" />
+        <RadioButton GroupName="Color" Name="RbLightGray" Content="Светло-серый" />
+        <RadioButton GroupName="Color" Name="RbLightBlue" Content="Светло-голубой" />
+
+        <TextBlock Text="Ширина окна:" FontWeight="Bold" Margin="0,10,0,0" />
+        <RadioButton GroupName="Width" Name="RbW500" Content="500" />
+        <RadioButton GroupName="Width" Name="RbW700" Content="700" IsChecked="True" />
+        <RadioButton GroupName="Width" Name="RbW900" Content="900" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                    Spacing="10" Margin="0,20,0,0">
+            <Button Content="Применить" Name="ApplyButton" Click="Apply_Click" />
+            <Button Content="Отмена" Name="CancelButton" Click="Cancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
